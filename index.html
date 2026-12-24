@@ -4,113 +4,431 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khám phá quả thanh trà</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
 <style>
-:root{--green:#536b3d;--olive:#82915d;--cream:#f6f2e8;--ink:#30382b;--muted:#777b6c;--line:#d9ddcc}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.wrap{max-width:1050px;margin:auto;padding:42px 20px;text-align:center}
-.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--green);font-weight:700}
-h1{font:400 clamp(32px,5vw,52px) Georgia,serif;margin:12px 0}
-.intro{max-width:620px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.7}
-.stage{max-width:900px;margin:28px auto 14px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.55);overflow:hidden}
-svg{display:block;width:100%;height:auto;max-height:510px}
-.whole{cursor:pointer;transform-origin:400px 215px;transition:opacity .45s,transform .6s}
-.part{opacity:0;pointer-events:none;transition:opacity .4s,transform .7s cubic-bezier(.2,.8,.2,1);cursor:pointer}
-.exploded .whole{opacity:0;transform:scale(.7);pointer-events:none}
-.exploded .part{opacity:1;pointer-events:auto}
-.part:hover,.part.active{filter:drop-shadow(0 5px 7px #536b3d44)}
-.part.active .outline{stroke:var(--green);stroke-width:5}
-.part:focus-visible,.whole:focus-visible{outline:none;filter:drop-shadow(0 0 5px #536b3d)}
-.part-label{font:700 14px Arial,sans-serif;fill:var(--green);text-anchor:middle;pointer-events:none;letter-spacing:.04em}
-.helper{font-size:13px;color:var(--muted);margin:12px 0 18px}
-.info{max-width:560px;min-height:105px;margin:0 auto 18px;padding:17px 20px;border:1px solid var(--line);border-radius:16px;background:#fff9}
-.info h2{font:400 24px Georgia,serif;color:var(--green);margin:0 0 7px}
-.info p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
-.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-button{border:1px solid var(--green);background:var(--green);color:white;border-radius:999px;padding:12px 22px;font-size:13px;cursor:pointer}
-button.secondary{background:transparent;color:var(--green)}
-button:focus-visible{outline:3px solid #b1bd8d;outline-offset:4px}
-.note{font-size:11px;color:#929587;margin-top:20px}
-@media(max-width:600px){.wrap{padding:32px 14px}.stage{border-radius:16px;margin-top:22px}.info{padding:15px}.part-label{font-size:12px}}
+:root{
+ --green:#536b3d;
+ --olive:#82915d;
+ --cream:#f6f2e8;
+ --ink:#30382b;
+ --muted:#777b6c;
+ --line:#d9ddcc;
+ --font:'Fraunces',Georgia,serif;
+}
+
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ background:var(--cream);
+ color:var(--ink);
+ font-family:var(--font);
+}
+
+.wrap{
+ max-width:1050px;
+ margin:auto;
+ padding:42px 20px;
+ text-align:center;
+}
+
+.eyebrow{
+ font-size:12px;
+ letter-spacing:.22em;
+ color:var(--green);
+ font-weight:700;
+}
+
+h1{
+ font-family:var(--font);
+ font-weight:500;
+ font-size:clamp(32px,5vw,52px);
+ margin:12px 0;
+}
+
+.intro{
+ max-width:620px;
+ margin:0 auto;
+ color:var(--muted);
+ font-family:var(--font);
+ font-size:15px;
+ line-height:1.8;
+}
+
+.stage{
+ max-width:900px;
+ margin:28px auto 14px;
+ border:1px solid var(--line);
+ border-radius:24px;
+ background:rgba(255,255,255,.55);
+ overflow:hidden;
+}
+
+svg{
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:510px;
+ font-family:var(--font);
+}
+
+svg text{
+ font-family:var(--font);
+}
+
+.whole{
+ cursor:pointer;
+ transform-origin:400px 215px;
+ transition:opacity .45s,transform .6s;
+}
+
+.part{
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .4s,transform .7s cubic-bezier(.2,.8,.2,1);
+ cursor:pointer;
+}
+
+.exploded .whole{
+ opacity:0;
+ transform:scale(.7);
+ pointer-events:none;
+}
+
+.exploded .part{
+ opacity:1;
+ pointer-events:auto;
+}
+
+.part:hover,
+.part.active{
+ filter:drop-shadow(0 5px 7px #536b3d44);
+}
+
+.part:focus-visible,
+.whole:focus-visible{
+ outline:none;
+ filter:drop-shadow(0 0 5px #536b3d);
+}
+
+.part-label{
+ font-family:var(--font);
+ font-size:14px;
+ font-weight:700;
+ fill:var(--green);
+ text-anchor:middle;
+ pointer-events:none;
+ letter-spacing:.04em;
+}
+
+.helper{
+ font-family:var(--font);
+ font-size:14px;
+ color:var(--muted);
+ margin:12px 0 18px;
+}
+
+.info{
+ max-width:560px;
+ min-height:105px;
+ margin:0 auto 18px;
+ padding:17px 20px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:#fff9;
+}
+
+.info h2{
+ font-family:var(--font);
+ font-weight:500;
+ font-size:24px;
+ color:var(--green);
+ margin:0 0 7px;
+}
+
+.info p{
+ font-family:var(--font);
+ font-size:15px;
+ line-height:1.8;
+ color:var(--muted);
+ margin:0;
+}
+
+.controls{
+ display:flex;
+ gap:10px;
+ justify-content:center;
+ flex-wrap:wrap;
+}
+
+button{
+ font-family:var(--font);
+ font-weight:500;
+ border:1px solid var(--green);
+ background:var(--green);
+ color:white;
+ border-radius:999px;
+ padding:12px 22px;
+ font-size:14px;
+ cursor:pointer;
+ transition:background .25s,transform .25s;
+}
+
+button:hover{
+ background:#40552f;
+ transform:translateY(-2px);
+}
+
+button.secondary{
+ background:transparent;
+ color:var(--green);
+}
+
+button.secondary:hover{
+ background:#e9eddf;
+}
+
+button:focus-visible{
+ outline:3px solid #b1bd8d;
+ outline-offset:4px;
+}
+
+.note{
+ font-family:var(--font);
+ font-size:12px;
+ color:#929587;
+ margin-top:20px;
+}
+
+@media(max-width:600px){
+ .wrap{
+  padding:32px 14px;
+ }
+
+ .stage{
+  border-radius:16px;
+  margin-top:22px;
+ }
+
+ .info{
+  padding:15px;
+ }
+
+ .part-label{
+  font-size:12px;
+ }
+}
 </style>
 </head>
+
 <body>
 <main class="wrap">
+
 <div class="eyebrow">CÂU CHUYỆN THANH TRÀ</div>
+
 <h1>Khám phá quả thanh trà</h1>
-<p class="intro">Đằng sau lớp vỏ mộc mạc là những phần cấu tạo thú vị của một thức quả xứ Huế.</p>
+
+<p class="intro">
+Đằng sau lớp vỏ mộc mạc là những phần cấu tạo thú vị của một thức quả xứ Huế.
+</p>
+
 <section class="stage" id="stage" aria-label="Minh họa tương tác quả thanh trà">
+
 <svg viewBox="0 0 800 500" role="img" aria-label="Quả thanh trà và các bộ phận cấu tạo">
-<defs>
- <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5d88a"/><stop offset=".55" stop-color="#aab765"/><stop offset="1" stop-color="#788b47"/></linearGradient>
- <linearGradient id="pith" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef0"/><stop offset="1" stop-color="#e7e2c5"/></linearGradient>
- <linearGradient id="pulp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e9b5"/><stop offset="1" stop-color="#d9c77e"/></linearGradient>
- <filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
-</defs>
-<!-- Quả nguyên vẹn -->
+
+<!-- QUẢ NGUYÊN VẸN -->
 <g class="whole" id="whole" tabindex="0" role="button" aria-label="Chạm để tách quả thanh trà">
- <ellipse cx="400" cy="380" rx="145" ry="15" fill="#536b3d" opacity=".12" filter="url(#shadow)"/>
- <path d="M400 104 C370 79 344 96 337 119 C267 126 226 181 232 253 C238 326 307 366 400 370 C493 366 562 326 568 253 C574 181 533 126 463 119 C456 96 430 79 400 104Z" fill="url(#skin)" stroke="#718344" stroke-width="3"/>
- <path d="M397 103 Q399 78 414 68" fill="none" stroke="#66583b" stroke-width="8" stroke-linecap="round"/>
- <path d="M405 84 Q449 48 474 73 Q452 108 405 94Z" fill="#718b4e" stroke="#536b3d" stroke-width="2"/>
- <path d="M278 206 Q310 151 365 145" fill="none" stroke="#f2f0c7" stroke-width="9" opacity=".4" stroke-linecap="round"/>
- <text x="400" y="420" text-anchor="middle" fill="#536b3d" font-size="14" font-weight="bold" letter-spacing="2">CHẠM ĐỂ KHÁM PHÁ</text>
+
+ <image href="qua.png"
+ x="220" y="55" width="360" height="340"
+ preserveAspectRatio="xMidYMid meet"/>
+
+ <text x="400" y="420"
+ text-anchor="middle"
+ fill="#536b3d"
+ font-size="14"
+ font-weight="bold"
+ letter-spacing="2">
+ CHẠM ĐỂ KHÁM PHÁ
+ </text>
+
 </g>
-<!-- Vỏ: góc trên trái -->
-<g class="part" data-part="peel" tabindex="0" role="button" aria-label="Vỏ thanh trà" transform="translate(0 0)">
- <path class="outline" d="M105 100 Q150 45 218 70 Q258 85 270 132 Q202 165 125 143Z" fill="url(#skin)" stroke="#718344" stroke-width="3"/>
- <path d="M140 105 Q190 75 235 105" fill="none" stroke="#e9edb9" stroke-width="6" opacity=".45" stroke-linecap="round"/>
+
+<!-- VỎ -->
+<g class="part" data-part="peel" tabindex="0" role="button" aria-label="Vỏ thanh trà">
+
+ <image href="vo.png"
+ x="95" y="45" width="190" height="135"
+ preserveAspectRatio="xMidYMid meet"/>
+
  <text class="part-label" x="188" y="185">VỎ</text>
+
 </g>
-<!-- Cùi: góc trên phải -->
+
+<!-- CÙI -->
 <g class="part" data-part="pith" tabindex="0" role="button" aria-label="Cùi thanh trà">
- <path class="outline" d="M535 82 Q610 48 681 93 L663 153 Q600 177 526 143Z" fill="url(#pith)" stroke="#d7d2b4" stroke-width="3"/>
- <path d="M548 103 Q603 78 657 108" fill="none" stroke="#fff" stroke-width="7" opacity=".8"/>
+
+ <image href="cui.png"
+ x="515" y="45" width="190" height="135"
+ preserveAspectRatio="xMidYMid meet"/>
+
  <text class="part-label" x="603" y="190">CÙI</text>
+
 </g>
-<!-- Múi: trung tâm -->
+
+<!-- MÚI -->
 <g class="part" data-part="segments" tabindex="0" role="button" aria-label="Múi thanh trà">
- <path class="outline" d="M400 145 C340 145 300 194 309 257 C316 310 357 347 400 354 C443 347 484 310 491 257 C500 194 460 145 400 145Z" fill="url(#pulp)" stroke="#cbbb79" stroke-width="3"/>
- <path d="M400 157 L400 340 M345 174 Q369 247 378 338 M455 174 Q431 247 422 338 M316 239 Q400 255 484 239 M325 294 Q400 310 475 294" stroke="#fff8dc" stroke-width="5" opacity=".9" fill="none"/>
- <text class="part-label" x="400" y="255">MÚI</text>
+
+ <image href="mui.png"
+ x="310" y="145" width="180" height="220"
+ preserveAspectRatio="xMidYMid meet"/>
+
+ <text class="part-label" x="400" y="385">MÚI</text>
+
 </g>
-<!-- Tép: dưới trái -->
+
+<!-- TÉP -->
 <g class="part" data-part="pulp" tabindex="0" role="button" aria-label="Tép thanh trà">
- <path class="outline" d="M105 290 Q130 253 164 278 Q194 303 172 347 Q143 379 112 348 Q88 324 105 290Z" fill="#f2df9e" stroke="#c9b66c" stroke-width="3"/>
- <path d="M111 292 Q139 315 165 351 M127 278 Q150 309 178 331 M102 319 Q132 336 157 363" fill="none" stroke="#fff7d7" stroke-width="4"/>
- <text class="part-label" x="145" y="405">TÉP</text>
+
+ <image href="tep.png"
+ x="75" y="260" width="150" height="125"
+ preserveAspectRatio="xMidYMid meet"/>
+
+ <text class="part-label" x="150" y="405">TÉP</text>
+
 </g>
-<!-- Hạt: dưới phải -->
+
+<!-- HẠT -->
 <g class="part" data-part="seed" tabindex="0" role="button" aria-label="Hạt thanh trà">
- <ellipse class="outline" cx="650" cy="320" rx="25" ry="43" transform="rotate(25 650 320)" fill="#a18a5c" stroke="#756342" stroke-width="3"/>
- <ellipse cx="650" cy="320" rx="8" ry="27" transform="rotate(25 650 320)" fill="#d6c49a" opacity=".8"/>
+
+ <image href="hat.png"
+ x="590" y="260" width="120" height="135"
+ preserveAspectRatio="xMidYMid meet"/>
+
  <text class="part-label" x="650" y="405">HẠT</text>
+
 </g>
+
 </svg>
 </section>
-<p class="helper" id="helper">Chạm vào quả thanh trà để xem các bộ phận bên trong.</p>
-<div class="info" aria-live="polite"><h2 id="infoTitle">Một quả thanh trà</h2><p id="infoText">Bắt đầu khám phá để tìm hiểu từng phần cấu tạo của quả.</p></div>
-<div class="controls"><button id="explore">Bắt đầu khám phá</button><button class="secondary" id="reset">Khám phá lại</button></div>
-<div class="note">Minh họa sơ đồ mang tính khái quát; hình dạng từng quả có thể khác nhau.</div>
+
+<p class="helper" id="helper">
+Chạm vào quả thanh trà để xem các bộ phận bên trong.
+</p>
+
+<div class="info" aria-live="polite">
+
+ <h2 id="infoTitle">Một quả thanh trà</h2>
+
+ <p id="infoText">
+ Bắt đầu khám phá để tìm hiểu từng phần cấu tạo của quả.
+ </p>
+
+</div>
+
+<div class="controls">
+ <button id="explore">Bắt đầu khám phá</button>
+ <button class="secondary" id="reset">Khám phá lại</button>
+</div>
+
+<div class="note">
+Minh họa sơ đồ mang tính khái quát; hình dạng từng quả có thể khác nhau.
+</div>
+
 </main>
+
 <script>
-const stage=document.getElementById('stage'),whole=document.getElementById('whole');
-const helper=document.getElementById('helper'),title=document.getElementById('infoTitle'),desc=document.getElementById('infoText');
+const stage=document.getElementById('stage');
+const whole=document.getElementById('whole');
+
+const helper=document.getElementById('helper');
+const title=document.getElementById('infoTitle');
+const desc=document.getElementById('infoText');
+
 const data={
- peel:['Vỏ thanh trà','Lớp ngoài cùng bao bọc và bảo vệ quả.'],
- pith:['Cùi thanh trà','Lớp mô xốp màu sáng nằm phía dưới lớp vỏ.'],
- segments:['Múi thanh trà','Phần thịt bên trong được chia thành các múi.'],
- pulp:['Tép thanh trà','Những túi dịch nhỏ tạo nên phần thịt mọng nước của quả có múi.'],
- seed:['Hạt thanh trà','Hạt nằm bên trong quả, thường được bao quanh bởi phần thịt múi.']
+ peel:[
+  'Vỏ thanh trà',
+  'Lớp ngoài cùng bao bọc và bảo vệ quả.'
+ ],
+ pith:[
+  'Cùi thanh trà',
+  'Lớp mô xốp màu sáng nằm phía dưới lớp vỏ.'
+ ],
+ segments:[
+  'Múi thanh trà',
+  'Phần thịt bên trong được chia thành các múi.'
+ ],
+ pulp:[
+  'Tép thanh trà',
+  'Những túi dịch nhỏ tạo nên phần thịt mọng nước của quả có múi.'
+ ],
+ seed:[
+  'Hạt thanh trà',
+  'Hạt nằm bên trong quả, thường được bao quanh bởi phần thịt múi.'
+ ]
 };
-function explode(){stage.classList.add('exploded');helper.textContent='Chọn một bộ phận trên hình để tìm hiểu thêm.';title.textContent='Chọn một bộ phận';desc.textContent='Nhấn vào vỏ, cùi, múi, tép hoặc hạt để khám phá.'}
-function reset(){stage.classList.remove('exploded');document.querySelectorAll('.part').forEach(p=>p.classList.remove('active'));title.textContent='Một quả thanh trà';desc.textContent='Bắt đầu khám phá để tìm hiểu từng phần cấu tạo của quả.';helper.textContent='Chạm vào quả thanh trà để xem các bộ phận bên trong.'}
-function selectPart(el){const d=data[el.dataset.part];if(!d)return;document.querySelectorAll('.part').forEach(p=>p.classList.toggle('active',p===el));title.textContent=d[0];desc.textContent=d[1]}
+
+function explode(){
+ stage.classList.add('exploded');
+ helper.textContent='Chọn một bộ phận trên hình để tìm hiểu thêm.';
+ title.textContent='Chọn một bộ phận';
+ desc.textContent='Nhấn vào vỏ, cùi, múi, tép hoặc hạt để khám phá.';
+}
+
+function reset(){
+ stage.classList.remove('exploded');
+
+ document.querySelectorAll('.part').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ title.textContent='Một quả thanh trà';
+ desc.textContent='Bắt đầu khám phá để tìm hiểu từng phần cấu tạo của quả.';
+ helper.textContent='Chạm vào quả thanh trà để xem các bộ phận bên trong.';
+}
+
+function selectPart(el){
+ const d=data[el.dataset.part];
+ if(!d)return;
+
+ document.querySelectorAll('.part').forEach(p=>{
+  p.classList.toggle('active',p===el);
+ });
+
+ title.textContent=d[0];
+ desc.textContent=d[1];
+}
+
 whole.addEventListener('click',explode);
-whole.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();explode()}});
+
+whole.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){
+  e.preventDefault();
+  explode();
+ }
+});
+
 document.getElementById('explore').addEventListener('click',explode);
+
 document.getElementById('reset').addEventListener('click',reset);
-document.querySelectorAll('.part').forEach(el=>{el.addEventListener('click',()=>selectPart(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPart(el)}})});
+
+document.querySelectorAll('.part').forEach(el=>{
+ el.addEventListener('click',()=>selectPart(el));
+
+ el.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){
+   e.preventDefault();
+   selectPart(el);
+  }
+ });
+});
 </script>
+
 </body>
 </html>
